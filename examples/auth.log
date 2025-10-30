@@ -1,0 +1,32 @@
+Oct 12 09:00:01 my-server sshd[1500]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.1.5 user=root
+Oct 12 09:00:02 my-server sshd[1500]: Failed password for root from 192.168.1.5 port 55555 ssh2
+Oct 12 09:00:03 my-server sshd[1501]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.1.5 user=testuser
+Oct 12 09:00:04 my-server sshd[1501]: Failed password for testuser from 192.168.1.5 port 55555 ssh2
+Oct 12 09:01:05 my-server sshd[1502]: Accepted publickey for user1 from 192.168.1.100 port 55556 ssh2
+Oct 12 09:01:05 my-server sshd[1502]: pam_unix(sshd:session): session opened for user user1 by (uid=0)
+Oct 12 09:01:10 my-server systemd-logind[1050]: New session 1 of user user1.
+Oct 12 09:01:15 my-server sudo: user1 : TTY=pts/0 ; PWD=/home/user1 ; USER=root ; COMMAND=/bin/tail /var/log/syslog
+Oct 12 09:01:20 my-server su: pam_unix(su:session): session opened for user root by user1(uid=1001)
+Oct 12 09:02:00 my-server sshd[1502]: Received disconnect from 192.168.1.100 port 55556:11: Bye Bye
+Oct 12 09:02:00 my-server sshd[1502]: Disconnected from authenticating user user1 192.168.1.100 port 55556
+Oct 12 09:02:01 my-server systemd-logind[1050]: Session 1 c1 of user user1.
+Oct 12 09:02:15 my-server su: pam_unix(su:session): session closed for user root
+Oct 12 09:03:00 my-server sshd[1503]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.10 user=admin
+Oct 12 09:03:01 my-server sshd[1503]: Failed password for admin from 203.0.113.10 port 55557 ssh2
+Oct 12 09:03:02 my-server sshd[1503]: Failed password for admin from 203.0.113.10 port 55557 ssh2
+Oct 12 09:03:03 my-server sshd[1503]: Failed password for admin from 203.0.113.10 port 55557 ssh2
+Oct 12 09:03:04 my-server sshd[1503]: Failed password for admin from 203.0.113.10 port 55557 ssh2
+Oct 12 09:03:05 my-server sshd[1503]: Failed password for admin from 203.0.113.10 port 55557 ssh2
+Oct 12 09:03:06 my-server sshd[1504]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.10 user=admin
+Oct 12 09:03:07 my-server sshd[1504]: Failed password for admin from 203.0.113.10 port 55557 ssh2
+Oct 12 09:03:08 my-server sshd[1504]: Failed password for admin from 203.0.113.10 port 55557 ssh2
+Oct 12 09:03:09 my-server sshd[1504]: Failed password for admin from 203.0.113.10 port 55557 ssh2
+Oct 12 09:03:10 my-server sshd[1504]: Failed password for admin from 203.0.113.10 port 55557 ssh2
+Oct 12 09:03:11 my-server sshd[1504]: Disconnecting: Too many authentication failures for admin [preauth]
+Oct 12 09:04:00 my-server CRON[1505]: pam_unix(cron:session): session opened for user root by (uid=0)
+Oct 12 09:04:01 my-server CRON[1505]: pam_unix(cron:session): session closed for user root
+Oct 12 09:05:00 my-server sshd[1506]: Accepted password for user1 from 192.168.1.100 port 55558 ssh2
+Oct 12 09:05:01 my-server sshd[1506]: pam_unix(sshd:session): session opened for user user1 by (uid=0)
+Oct 12 09:05:02 my-server systemd-logind[1050]: New session 2 of user user1.
+Oct 12 09:05:05 my-server sudo: user1 : TTY=pts/0 ; PWD=/home/user1 ; USER=root ; COMMAND=/bin/systemctl restart nginx
+Oct 12 09:06:00 my-server sshd[1506]: pam_unix(sshd:session): session closed for user user1

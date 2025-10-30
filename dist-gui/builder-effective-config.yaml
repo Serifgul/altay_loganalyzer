@@ -1,0 +1,25 @@
+directories:
+  output: dist-gui
+  buildResources: build
+appId: com.altay.loganalyzer
+productName: ALTAY Log Analyzer
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: ALTAY Log Analyzer
+files:
+  - filter:
+      - electron-main.cjs
+      - ui/**/*
+      - src/**/*
+      - config/**/*
+      - node_modules/**/*
+      - package.json
+electronVersion: 27.3.11

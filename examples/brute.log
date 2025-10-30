@@ -1,0 +1,37 @@
+Oct 12 20:41:11 webserver sshd[23891]: Failed password for invalid user admin from 185.211.245.32 port 51422 ssh2
+Oct 12 20:41:14 webserver sshd[23891]: Failed password for invalid user root from 185.211.245.32 port 51422 ssh2
+Oct 12 20:41:18 webserver sshd[23891]: Connection closed by 185.211.245.32 port 51422 [preauth]
+Oct 12 20:42:01 webserver CRON[23942]: (root) CMD (run-parts /etc/cron.hourly)
+Oct 12 20:42:01 webserver systemd[1]: Starting Clean php session files...
+Oct 12 20:42:01 webserver systemd[1]: Finished Clean php session files.
+Oct 12 20:43:17 webserver kernel: [145233.671923] Firewall: IN=eth0 OUT= MAC=00:15:5d:00:04:0a SRC=192.168.1.25 DST=192.168.1.10 LEN=60 TOS=0x00 PREC=0x00 TTL=64 ID=45123 DF PROTO=TCP SPT=50982 DPT=22 WINDOW=64240 RES=0x00 SYN URGP=0
+Oct 12 20:43:19 webserver sshd[24001]: Accepted password for ubuntu from 192.168.1.25 port 50982 ssh2
+Oct 12 20:43:19 webserver sshd[24001]: pam_unix(sshd:session): session opened for user ubuntu by (uid=0)
+Oct 12 20:43:25 webserver sudo: ubuntu : TTY=pts/0 ; PWD=/home/ubuntu ; USER=root ; COMMAND=/bin/su
+Oct 12 20:43:25 webserver su[24012]: Successful su for root by ubuntu
+Oct 12 20:43:25 webserver su[24012]: + ??? root: ubuntu
+Oct 12 20:43:25 webserver su[24012]: pam_unix(su:session): session opened for user root by ubuntu(uid=1000)
+Oct 12 20:43:31 webserver root[24020]: User root executed unknown binary /tmp/.hidden/pscan
+Oct 12 20:43:31 webserver kernel: [145244.882110] pscan[24020]: Detected outbound connection to 8.8.8.8:53 (suspicious)
+Oct 12 20:43:32 webserver systemd[1]: Started suspicious process detection service.
+Oct 12 20:43:33 webserver audit[24020]: ANOM_ABEND auid=1000 uid=0 gid=0 ses=123 pid=24020 comm="pscan" exe="/tmp/.hidden/pscan" sig=11 res=1
+Oct 12 20:43:34 webserver systemd[1]: Process 24020 (pscan) dumped core.
+Oct 12 20:43:35 webserver systemd[1]: Stopped suspicious process detection service.
+Oct 12 20:44:10 webserver apache2[14522]: 192.168.1.50 - - [12/Oct/2025:20:44:10 +0300] "GET /index.php HTTP/1.1" 200 5120 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+Oct 12 20:44:12 webserver apache2[14522]: 192.168.1.50 - - [12/Oct/2025:20:44:12 +0300] "POST /login.php HTTP/1.1" 302 179 "-" "Mozilla/5.0"
+Oct 12 20:44:14 webserver apache2[14522]: 192.168.1.50 - - [12/Oct/2025:20:44:14 +0300] "GET /admin/dashboard.php HTTP/1.1" 403 921 "-" "Mozilla/5.0"
+Oct 12 20:44:30 webserver mysql[2310]: [Warning] Aborted connection 8 to db: 'app_db' user: 'guest' host: '192.168.1.50' (Got an error reading communication packets)
+Oct 12 20:44:52 webserver kernel: [145285.221118] Firewall: IN=eth0 OUT= MAC=00:15:5d:00:04:0a SRC=185.211.245.32 DST=192.168.1.10 LEN=52 TOS=0x00 PREC=0x00 TTL=57 ID=59471 DF PROTO=TCP SPT=34351 DPT=80 WINDOW=64240 RES=0x00 SYN URGP=0
+Oct 12 20:44:53 webserver apache2[14522]: 185.211.245.32 - - [12/Oct/2025:20:44:53 +0300] "GET /phpmyadmin/index.php HTTP/1.1" 404 209 "-" "Mozilla/5.0 (Nmap Scripting Engine)"
+Oct 12 20:44:53 webserver apache2[14522]: 185.211.245.32 - - [12/Oct/2025:20:44:53 +0300] "GET /wp-login.php HTTP/1.1" 404 209 "-" "Mozilla/5.0"
+Oct 12 20:45:02 webserver kernel: [145294.002918] Wazuh: Alert Level 10 -> Possible web attack detected from 185.211.245.32
+Oct 12 20:45:02 webserver wazuh-agentd: Alert sent to manager: rule: 31109 (web_attack), srcip: 185.211.245.32, user: -, url: /wp-login.php, action: blocked
+Oct 12 20:45:04 webserver ufw[24088]: Rule added: block from 185.211.245.32
+Oct 12 20:45:05 webserver systemd[1]: Reloading firewall configuration (ufw.service)
+Oct 12 20:45:06 webserver systemd[1]: Firewall successfully updated.
+Oct 12 20:45:07 webserver sshd[24091]: Received disconnect from 192.168.1.25 port 50982:11: disconnected by user
+Oct 12 20:45:07 webserver sshd[24091]: Disconnected from user ubuntu 192.168.1.25 port 50982
+Oct 12 20:45:07 webserver sshd[24001]: pam_unix(sshd:session): session closed for user ubuntu
+Oct 12 20:45:30 webserver systemd[1]: Starting daily log rotation...
+Oct 12 20:45:30 webserver systemd[1]: logrotate.service: Succeeded.
+Oct 12 20:45:30 webserver systemd[1]: Finished daily log rotation.

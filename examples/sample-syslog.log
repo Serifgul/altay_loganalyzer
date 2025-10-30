@@ -1,0 +1,13 @@
+Dec 15 10:00:01 server01 systemd[1]: Starting Daily apt download activities...
+Dec 15 10:00:01 server01 systemd[1]: Started Daily apt download activities.
+Dec 15 10:15:30 server01 kernel[0]: Out of memory: Kill process 1234 (chrome) score 890 or sacrifice child
+Dec 15 10:15:35 server01 kernel[0]: Killed process 1234 (chrome) total-vm:4567890kB
+Dec 15 10:20:00 server01 cron[2345]: (root) CMD (test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.hourly ))
+Dec 15 10:25:15 server01 NetworkManager[3456]: <info> [1234567890.1234] device (eth0): state change: activated -> unavailable
+Dec 15 10:25:16 server01 NetworkManager[3456]: <warn> [1234567890.1235] device (eth0): carrier now off
+Dec 15 10:25:20 server01 NetworkManager[3456]: <info> [1234567890.1236] device (eth0): carrier now on
+Dec 15 10:25:21 server01 NetworkManager[3456]: <info> [1234567890.1237] device (eth0): state change: unavailable -> activated
+Dec 15 10:30:00 server01 systemd[1]: Starting Clean php session files...
+Dec 15 10:30:01 server01 systemd[1]: Started Clean php session files.
+Dec 15 10:35:45 server01 postfix/smtp[4567]: error: connect to mail.example.com[192.168.1.50]:25: Connection refused
+Dec 15 10:40:00 server01 CRON[5678]: (root) CMD (command -v debian-sa1 > /dev/null && debian-sa1 1 1)

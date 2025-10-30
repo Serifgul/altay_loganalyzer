@@ -1,0 +1,7 @@
+ALTAY Logo PNG Placeholder
+
+Lütfen verdiğiniz ALTAY logosunu PNG formatında (örn: logo.png) bu klasöre kaydedin.
+Boyut: 256x256 veya 512x512 önerilir.
+
+SVG versiyonu zaten mevcut: logo.svg
+

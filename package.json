@@ -1,0 +1,81 @@
+{
+  "name": "altay-log-analyzer",
+  "version": "1.0.0",
+  "description": "ALTAY - Advanced Security Log Analysis Tool",
+  "type": "module",
+  "main": "electron-main.cjs",
+  "bin": {
+    "altay": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "standalone": "node src/standalone.js",
+    "gui": "electron electron-main.cjs",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "node build-exe.js",
+    "build:exe": "pkg src/standalone.js --targets node18-win-x64 --output dist/ALTAY.exe",
+    "build:gui": "electron-builder --win --x64",
+    "build:simple": "node src/cli.js analyze"
+  },
+  "pkg": {
+    "scripts": "src/**/*.js",
+    "assets": [
+      "config/**/*",
+      "examples/**/*"
+    ],
+    "outputPath": "dist"
+  },
+  "keywords": [
+    "log",
+    "analysis",
+    "monitoring",
+    "cli",
+    "alerts"
+  ],
+  "author": {
+    "name": "ALTAY",
+    "email": "info@altay.com"
+  },
+  "dependencies": {
+    "blessed": "^0.1.81",
+    "blessed-contrib": "^4.11.0",
+    "chalk": "^5.3.0",
+    "commander": "^11.1.0",
+    "dayjs": "^1.11.10",
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "electron": "^27.3.11",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.altay.loganalyzer",
+    "productName": "ALTAY Log Analyzer",
+    "directories": {
+      "output": "dist-gui"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ALTAY Log Analyzer"
+    },
+    "files": [
+      "electron-main.cjs",
+      "ui/**/*",
+      "src/**/*",
+      "config/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ]
+  }
+}

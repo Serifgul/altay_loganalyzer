@@ -1,0 +1,9 @@
+{
+  "scripts": "src/**/*.js",
+  "assets": [
+    "config/**/*",
+    "examples/**/*"
+  ],
+  "outputPath": "dist"
+}
+

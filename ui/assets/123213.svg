@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080">
+  <defs>
+    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Black Background -->
+  <rect width="1080" height="1080" fill="#1a1a1a"/>
+  
+  <!-- Shield Outline -->
+  <path d="M540,140 L780,240 Q820,260 820,310 L820,540 Q820,720 700,840 Q620,920 540,980 Q460,920 380,840 Q260,720 260,540 L260,310 Q260,260 300,240 Z" 
+        fill="#1a1a1a" stroke="white" stroke-width="24"/>
+  
+  <!-- Inner Shield Fill -->
+  <path d="M540,160 L760,250 Q795,267 795,307 L795,530 Q795,700 685,815 Q615,885 540,940 Q465,885 395,815 Q285,700 285,530 L285,307 Q285,267 320,250 Z" 
+        fill="#1a1a1a"/>
+  
+  <!-- Phoenix/Bird Center Body -->
+  <g transform="translate(540,480)">
+    <!-- Main Body Curve -->
+    <path d="M-10,-60 Q-8,-80 0,-85 Q8,-80 10,-60 L12,20 Q12,35 8,45 Q5,55 0,58 Q-5,55 -8,45 Q-12,35 -12,20 Z" 
+          fill="white"/>
+    
+    <!-- Head -->
+    <ellipse cx="0" cy="-90" rx="15" ry="18" fill="white"/>
+    <ellipse cx="-5" cy="-95" rx="3" ry="4" fill="#1a1a1a"/>
+    
+    <!-- Beak -->
+    <path d="M5,-85 L15,-88 L10,-82 Z" fill="white"/>
+    
+    <!-- Left Wing - 4 layers -->
+    <path d="M-12,-40 Q-35,-48 -60,-45 Q-85,-42 -105,-35 Q-120,-30 -125,-20 Q-128,-10 -120,-5 Q-110,0 -95,-2 Q-70,-8 -50,-12 Q-30,-18 -12,-10" 
+          fill="white" opacity="0.95"/>
+    <path d="M-12,-25 Q-32,-30 -55,-28 Q-78,-26 -95,-20 Q-108,-15 -112,-8 Q-114,0 -108,5 Q-100,10 -88,8 Q-68,4 -50,0 Q-32,-5 -14,-2" 
+          fill="white" opacity="0.85"/>
+    <path d="M-12,-10 Q-28,-12 -48,-10 Q-68,-8 -82,-2 Q-92,3 -95,10 Q-96,17 -90,22 Q-84,26 -75,24 Q-60,20 -45,15 Q-30,10 -15,8" 
+          fill="white" opacity="0.75"/>
+    <path d="M-12,5 Q-25,3 -40,6 Q-55,9 -65,15 Q-72,20 -74,26 Q-75,32 -70,36 Q-65,40 -58,38 Q-46,34 -35,28 Q-24,22 -14,18" 
+          fill="white" opacity="0.65"/>
+    
+    <!-- Right Wing - 4 layers (mirrored) -->
+    <path d="M12,-40 Q35,-48 60,-45 Q85,-42 105,-35 Q120,-30 125,-20 Q128,-10 120,-5 Q110,0 95,-2 Q70,-8 50,-12 Q30,-18 12,-10" 
+          fill="white" opacity="0.95"/>
+    <path d="M12,-25 Q32,-30 55,-28 Q78,-26 95,-20 Q108,-15 112,-8 Q114,0 108,5 Q100,10 88,8 Q68,4 50,0 Q32,-5 14,-2" 
+          fill="white" opacity="0.85"/>
+    <path d="M12,-10 Q28,-12 48,-10 Q68,-8 82,-2 Q92,3 95,10 Q96,17 90,22 Q84,26 75,24 Q60,20 45,15 Q30,10 15,8" 
+          fill="white" opacity="0.75"/>
+    <path d="M12,5 Q25,3 40,6 Q55,9 65,15 Q72,20 74,26 Q75,32 70,36 Q65,40 58,38 Q46,34 35,28 Q24,22 14,18" 
+          fill="white" opacity="0.65"/>
+    
+    <!-- Tail Feathers - 3 main feathers -->
+    <path d="M-8,58 Q-15,85 -18,115 Q-20,135 -22,155" 
+          stroke="white" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M0,60 Q0,95 0,130 Q0,150 0,170" 
+          stroke="white" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M8,58 Q15,85 18,115 Q20,135 22,155" 
+          stroke="white" stroke-width="6" fill="none" stroke-linecap="round"/>
+    
+    <!-- Additional small tail feathers -->
+    <path d="M-4,58 Q-8,75 -10,95" 
+          stroke="white" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.7"/>
+    <path d="M4,58 Q8,75 10,95" 
+          stroke="white" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.7"/>
+  </g>
+  
+  <!-- ALTAY Text -->
+  <text x="540" y="880" 
+        font-family="Arial, sans-serif" 
+        font-size="120" 
+        font-weight="bold" 
+        fill="white" 
+        text-anchor="middle" 
+        letter-spacing="28">ALTAY</text>
+</svg>
+

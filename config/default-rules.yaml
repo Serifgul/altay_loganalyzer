@@ -1,0 +1,214 @@
+rules:
+  # Brute Force Attack Detection
+  - name: SSH Brute Force Attack
+    enabled: true
+    condition:
+      pattern: Failed password
+      source: auth
+    threshold: 2
+    timeWindow: 300
+    severity: critical
+    action: log
+    message: SSH Brute Force Attack Detected - Multiple failed login attempts
+    groupBy: ip
+
+  - name: Multiple Failed SSH from Same IP
+    enabled: true
+    condition:
+      pattern: Failed password
+      source: auth
+    threshold: 10
+    timeWindow: 600
+    severity: critical
+    action: log
+    message: High volume SSH brute force from single IP
+    groupBy: ip
+
+  - name: Invalid User Brute Force
+    enabled: true
+    condition:
+      pattern: invalid user
+      source: auth
+    threshold: 3
+    timeWindow: 180
+    severity: warning
+    action: log
+    message: Brute force attempt with invalid usernames
+    groupBy: ip
+
+  # Malware and Suspicious Activity Detection
+  - name: Suspicious Binary Execution
+    enabled: true
+    condition:
+      pattern: executed unknown binary|suspicious process|malware|virus
+    threshold: 1
+    timeWindow: 60
+    severity: critical
+    action: log
+    message: Suspicious binary execution detected - Possible malware
+
+  - name: Hidden Directory Activity
+    enabled: true
+    condition:
+      pattern: /tmp/\.|/var/tmp/\.|\.hidden|\.secret
+    threshold: 1
+    timeWindow: 60
+    severity: warning
+    action: log
+    message: Activity in hidden directories detected
+
+  - name: Core Dump from Suspicious Process
+    enabled: true
+    condition:
+      pattern: dumped core|ANOM_ABEND
+    threshold: 1
+    timeWindow: 60
+    severity: warning
+    action: log
+    message: Core dump from suspicious process detected
+
+  - name: Outbound Suspicious Connections
+    enabled: true
+    condition:
+      pattern: outbound connection.*suspicious|Detected outbound connection
+    threshold: 1
+    timeWindow: 60
+    severity: warning
+    action: log
+    message: Suspicious outbound network connection detected
+
+  # Web Attack Detection
+  - name: Web Attack Attempts
+    enabled: true
+    condition:
+      pattern: phpmyadmin|wp-login|admin|login\.php|\.php\?|sqlmap|nmap
+    threshold: 3
+    timeWindow: 300
+    severity: warning
+    action: log
+    message: Web attack attempts detected
+    groupBy: ip
+
+  - name: Directory Traversal Attempts
+    enabled: true
+    condition:
+      pattern: \.\./|\.\.\\|%2e%2e|%252e%252e
+    threshold: 2
+    timeWindow: 180
+    severity: warning
+    action: log
+    message: Directory traversal attack attempts detected
+    groupBy: ip
+
+  - name: SQL Injection Attempts
+    enabled: true
+    condition:
+      pattern: union.*select|drop.*table|insert.*into|delete.*from|' or '1'='1
+    threshold: 2
+    timeWindow: 300
+    severity: critical
+    action: log
+    message: SQL injection attempts detected
+    groupBy: ip
+
+  - name: XSS Attack Attempts
+    enabled: true
+    condition:
+      pattern: <script|javascript:|onload=|onerror=|alert\(
+    threshold: 2
+    timeWindow: 300
+    severity: warning
+    action: log
+    message: XSS attack attempts detected
+    groupBy: ip
+
+  # Port Scanning Detection
+  - name: Port Scanning Activity
+    enabled: true
+    condition:
+      pattern: nmap|masscan|zmap|port.*scan
+    threshold: 1
+    timeWindow: 60
+    severity: warning
+    action: log
+    message: Port scanning activity detected
+    groupBy: ip
+
+  # System Security Events
+  - name: Firewall Block Events
+    enabled: true
+    condition:
+      pattern: Firewall.*block|ufw.*block|iptables.*DROP
+    threshold: 5
+    timeWindow: 300
+    severity: info
+    action: log
+    message: Multiple firewall blocks detected
+    groupBy: ip
+
+  - name: Wazuh Security Alerts
+    enabled: true
+    condition:
+      pattern: Wazuh.*Alert|web_attack|rule.*31109
+    threshold: 1
+    timeWindow: 60
+    severity: critical
+    action: log
+    message: Wazuh security alert triggered
+
+  # System Health Monitoring
+  - name: High Error Rate
+    enabled: true
+    condition:
+      level: error
+    threshold: 10
+    timeWindow: 60
+    severity: critical
+    action: log
+    message: High number of errors detected
+
+  - name: HTTP 5xx Errors
+    enabled: true
+    condition:
+      statusRange:
+        min: 500
+        max: 599
+    threshold: 20
+    timeWindow: 60
+    severity: error
+    action: log
+    message: High rate of server errors (5xx)
+
+  - name: Sudo Failures
+    enabled: true
+    condition:
+      pattern: incorrect password
+      source: auth
+    threshold: 3
+    timeWindow: 180
+    severity: warning
+    action: log
+    message: Multiple failed sudo attempts detected
+
+  - name: Critical System Errors
+    enabled: true
+    condition:
+      levels:
+        - critical
+        - fatal
+    threshold: 1
+    timeWindow: 60
+    severity: critical
+    action: log
+    message: Critical system error detected
+
+reporting:
+  formats:
+    - txt
+    - html
+    - json
+  outputDir: ./reports
+
+dashboard:
+  refreshInterval: 1000
+  maxLogLines: 100

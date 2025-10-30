@@ -1,0 +1,12 @@
+Dec 15 10:23:45 server01 sshd[12345]: Failed password for invalid user admin from 192.168.1.100 port 54321 ssh2
+Dec 15 10:23:50 server01 sshd[12346]: Failed password for root from 192.168.1.100 port 54322 ssh2
+Dec 15 10:24:01 server01 sshd[12347]: Accepted password for john from 10.0.0.5 port 54323 ssh2
+Dec 15 10:24:15 server01 sudo[12348]: john : TTY=pts/0 ; PWD=/home/john ; USER=root ; COMMAND=/bin/systemctl restart nginx
+Dec 15 10:25:30 server01 sshd[12349]: Failed password for invalid user test from 192.168.1.100 port 54324 ssh2
+Dec 15 10:25:45 server01 sshd[12350]: Failed password for invalid user guest from 192.168.1.100 port 54325 ssh2
+Dec 15 10:26:00 server01 sshd[12351]: Failed password for root from 192.168.1.100 port 54326 ssh2
+Dec 15 10:27:10 server01 sudo[12352]: john : 3 incorrect password attempts ; TTY=pts/0 ; PWD=/home/john ; USER=root
+Dec 15 10:28:20 server01 sshd[12353]: Accepted password for admin from 10.0.0.10 port 54327 ssh2
+Dec 15 10:29:30 server01 sshd[12354]: Failed password for invalid user oracle from 192.168.1.101 port 54328 ssh2
+Dec 15 10:30:45 server01 sshd[12355]: Failed password for invalid user mysql from 192.168.1.101 port 54329 ssh2
+Dec 15 10:31:50 server01 sshd[12356]: Accepted password for sarah from 10.0.0.15 port 54330 ssh2
